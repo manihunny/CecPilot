@@ -1,0 +1,27 @@
+# Build
+**/build/
+**/*.elf
+**/*.nso
+**/*.npdm
+**/*.nsp
+**/*.nro
+**/*.nacp
+**/*.ovl
+**/*.map
+dist/
+CecPilot-sdout.zip
+
+# Vendored deps (cloned at build time)
+overlay/libs/libtesla/
+overlay/libs/libultrahand/
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+.DS_Store
+
+# Local agent / reverse-engineering notes
+.cursor/
