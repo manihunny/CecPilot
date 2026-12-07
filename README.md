@@ -8,6 +8,14 @@ UI follows Ultrahand language (**English** / **Russian**).
 
 Requires Atmosphere, a Tesla-compatible overlay loader ([Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) or Tesla Menu), and a TV that supports HDMI-CEC.
 
+<p align="center">
+  <img src="docs/store/screenshot-1.jpg" alt="CecPilot power" width="640">
+</p>
+
+<p align="center">
+  <img src="docs/store/screenshot-2.jpg" alt="CecPilot volume" width="640">
+</p>
+
 ## Features
 
 | Action | What it does |
@@ -74,6 +82,10 @@ Ultrahand overlay  --cmd.bin-->  CecPilot sysmodule  --cec-mgr-->  VI (patched)
 ## Logs
 
 If something fails: `sd:/config/nx-cec/log.txt`
+
+## Store listing
+
+See [HB_APP_STORE.md](HB_APP_STORE.md) for Homebrew App Store / Brewstore submission fields and assets.
 
 ## License
 

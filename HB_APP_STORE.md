@@ -1,8 +1,8 @@
-# Homebrew App Store submission
+# Homebrew App Store / Brewstore submission
+
+## Primary: Homebrew App Store (ForTheUsers)
 
 Submit at: https://submit.fortheusers.org/
-
-## Form fields (copy-paste)
 
 | Field | Value |
 | --- | --- |
@@ -34,37 +34,33 @@ Requires Atmosphere, Ultrahand or Tesla Menu, and a CEC-capable TV. Includes a V
 
 ### AI disclosure
 
-Fill the store form honestly about AI-assisted code. Suggested short line if needed:
-
 ```
 Parts of the project were developed with AI coding assistance; all behavior was tested on hardware.
 ```
 
-## Images (required)
+### Images
 
-Store crops/re-encodes in the browser before upload.
+Upload from `docs/store/`:
 
-| Asset | Size | Notes |
+| Asset | File | Size |
 | --- | --- | --- |
-| **Banner** | **848 × 208** | Top of the details page. Prefer a real overlay screenshot + light branding; avoid tiny text. |
-| **Icon** | **256 × 150** | List thumbnail. Simple mark / cropped UI; avoid small text. |
+| Banner | `banner-848x208.png` | 848 × 208 |
+| Icon | `icon-256x150.png` | 256 × 150 |
 
-### Screenshot workflow
+Extra screenshots: `screenshot-1.jpg`, `screenshot-2.jpg`.
 
-1. Capture the overlay on Switch (Ultrahand → CecPilot, clean UI, status `ready`).
-2. Send the PNG/JPG here (or drop into `docs/store/`).
-3. We crop/resize to banner 848×208 and icon 256×150.
-4. Upload both on the submit form together with the fields above.
+After listing, new GitHub Releases (`v1.0`, `v1.1`, …) are usually picked up for store updates.
 
-Suggested folder once assets exist:
+## Brewstore (Sphaira / Switch 2 catalog)
 
-```
-docs/store/
-  banner-848x208.png
-  icon-256x150.png
-  screenshot-raw.png   # optional source capture
-```
+PR to https://github.com/HerXayah/brewstore-repo with `packages/cecpilot/manifest.json` (see `docs/brewstore/manifest.json` in this repo).
 
-## After listing
+Release asset must be `CecPilot-sdout.zip` extracting to SD root (`target`: `sdmc:/`).
 
-New GitHub Releases (`v1.0`, `v1.1`, …) are usually picked up automatically for store updates - no need to resubmit the full form for every version.
+## Other discovery channels (optional)
+
+| Place | Why | How |
+| --- | --- | --- |
+| **GBAtemp** | Main Switch homebrew audience | New topic under Homebrew RELEASE |
+| **GameBrew** | Searchable wiki catalog | Request / contribute wiki page linking GitHub releases |
+| **GitHub Releases** | Canonical download | Already required for HB App Store / Brewstore |

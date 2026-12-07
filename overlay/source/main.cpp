@@ -154,7 +154,7 @@ public:
         list->addItem(
             new tsl::elm::CustomDrawer([](tsl::gfx::Renderer *renderer, s32 x, s32 y, s32 w, s32 h) {
                 renderer->drawString(
-                    tr("volume hint", "Также L/R, ←/→ и стик (удержание)"),
+                    tr("Also L/R, D-Pad and stick (hold)", "Также L/R, ←/→ и стик (удержание)"),
                     false,
                     x + 13,
                     y + 18,
