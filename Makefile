@@ -12,7 +12,7 @@ dist: sysmodule overlay
 	mkdir -p dist/atmosphere/contents/00FF0000636563FF/flags
 	mkdir -p dist/atmosphere/exefs_patches/nx-cec-vi
 	mkdir -p dist/switch/.overlays
-	mkdir -p dist/config/nx-cec
+	mkdir -p dist/config/nx-cec/lang
 	cp sysmodule/nx-cec.nsp dist/atmosphere/contents/00FF0000636563FF/exefs.nsp
 	touch dist/atmosphere/contents/00FF0000636563FF/flags/boot2.flag
 	printf '%s\n' '{' '  "name": "CecPilot",' '  "tid": "00FF0000636563FF",' '  "requires_reboot": true' '}' > dist/atmosphere/contents/00FF0000636563FF/toolbox.json
@@ -21,6 +21,7 @@ dist: sysmodule overlay
 	cp patches/nx-cec-vi/B259CAB3BE7CD0DDEFB2B50150EB4AA818B4AE72.ips dist/atmosphere/exefs_patches/nx-cec-vi/
 	cp patches/nx-cec-vi/B259CAB3BE7CD0DDEFB2B50150EB4AA818B4AE72000000000000000000000000.ips dist/atmosphere/exefs_patches/nx-cec-vi/
 	cp patches/nx-cec-vi/vi_patch.json dist/config/nx-cec/vi_patch.json
+	cp overlay/lang/en.json overlay/lang/ru.json dist/config/nx-cec/lang/
 	@echo "Done: copy dist/ to SD root"
 
 release-zip: dist

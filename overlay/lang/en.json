@@ -1,0 +1,16 @@
+{
+  "tagline": "HDMI-CEC TV remote",
+  "Status": "Status",
+  "ready": "ready",
+  "sysmodule offline": "sysmodule offline - check SD / reboot",
+  "Power": "Power",
+  "TV Off + Sleep": "TV Off + Sleep",
+  "TV Off": "TV Off",
+  "Console Sleep": "Console Sleep",
+  "TV Wake": "TV Wake",
+  "Volume": "Volume",
+  "Vol +": "Vol +",
+  "Vol -": "Vol -",
+  "Mute": "Mute",
+  "volume hint": "Also L/R, D-Pad and stick (hold)"
+}

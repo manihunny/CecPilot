@@ -10,7 +10,7 @@ TOPDIR ?= $(CURDIR)
 include $(DEVKITPRO)/libnx/switch_rules
 
 APP_TITLE	:=	CecPilot
-APP_VERSION	:=	1.0.0
+APP_VERSION	:=	1.0
 
 TARGET		:=	cecpilot
 BUILD		:=	build

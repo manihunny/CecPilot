@@ -94,7 +94,7 @@ int main(int argc, char *argv[]) {
     writeRspMarker("alive", 0);
 
     cecLogInit();
-    cecLog("CecPilot sysmodule start v1.0.0");
+    cecLog("CecPilot sysmodule start v1.0");
 
     Result rc = cecBackendInit();
     cecLog("cecBackendInit: 0x%x", rc);

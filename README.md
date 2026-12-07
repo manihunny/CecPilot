@@ -4,6 +4,8 @@
 
 Control your TV from the docked Switch: power on/off, console sleep without turning the TV off, and volume up/down/mute over CEC.
 
+UI follows Ultrahand language (**English** / **Russian**).
+
 Requires Atmosphere, a Tesla-compatible overlay loader ([Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) or Tesla Menu), and a TV that supports HDMI-CEC.
 
 ## Features

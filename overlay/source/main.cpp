@@ -3,10 +3,14 @@
 
 #include "nxcec_client.hpp"
 #include "nxcec_exit.hpp"
+#include "nxcec_i18n.hpp"
 
 #include <cstdio>
+#include <string>
 
 namespace {
+
+using nxcec::i18n::tr;
 
 char g_statusLine[160] = "...";
 
@@ -17,12 +21,19 @@ void refreshStatus() {
         std::snprintf(
             g_statusLine,
             sizeof(g_statusLine),
-            "%s",
-            "sysmodule offline - check SD / reboot"
+            "%s: %s",
+            tr("Status", "Статус"),
+            tr("sysmodule offline", "модуль не запущен - проверь карту / перезагрузку")
         );
         return;
     }
-    std::snprintf(g_statusLine, sizeof(g_statusLine), "%s", "ready");
+    std::snprintf(
+        g_statusLine,
+        sizeof(g_statusLine),
+        "%s: %s",
+        tr("Status", "Статус"),
+        tr("ready", "готово")
+    );
 }
 
 bool runCmd(Result (*fn)()) {
@@ -80,16 +91,30 @@ bool handleVolumeKeys(u64 keysDown, u64 keysHeld, HidAnalogStickState left) {
 class CecGui : public tsl::Gui {
 public:
     tsl::elm::Element *createUI() override {
-        auto *frame = new tsl::elm::OverlayFrame("CecPilot", "v1.0.0");
+        /* Subtitle = short description + version (not a list "button"). */
+        const std::string subtitle =
+            std::string(tr("HDMI-CEC TV remote", "Пульт ТВ по HDMI-CEC")) + "  ·  v1.0";
+        auto *frame = new tsl::elm::OverlayFrame("CecPilot", subtitle);
         auto *list = new tsl::elm::List();
 
         refreshStatus();
-        m_statusItem = new tsl::elm::ListItem(g_statusLine);
-        list->addItem(m_statusItem);
+        list->addItem(
+            new tsl::elm::CustomDrawer([](tsl::gfx::Renderer *renderer, s32 x, s32 y, s32 w, s32 h) {
+                renderer->drawString(
+                    g_statusLine,
+                    false,
+                    x + 5,
+                    y + 22,
+                    18,
+                    a(tsl::style::color::ColorDescription)
+                );
+            }),
+            36
+        );
 
-        list->addItem(new tsl::elm::CategoryHeader("Power"));
+        list->addItem(new tsl::elm::CategoryHeader(tr("Power", "Питание")));
 
-        auto *standby = new tsl::elm::ListItem("TV Off + Sleep");
+        auto *standby = new tsl::elm::ListItem(tr("TV Off + Sleep", "Телевизор и консоль"));
         standby->setClickListener([this](u64 keys) {
             if (keys & HidNpadButton_A) {
                 return requestSleepCmd(nxcec::tvStandby);
@@ -98,7 +123,7 @@ public:
         });
         list->addItem(standby);
 
-        auto *tvOff = new tsl::elm::ListItem("TV Off");
+        auto *tvOff = new tsl::elm::ListItem(tr("TV Off", "Только телевизор"));
         tvOff->setClickListener([](u64 keys) {
             if (keys & HidNpadButton_A) {
                 return runCmd(nxcec::tvOff);
@@ -107,7 +132,7 @@ public:
         });
         list->addItem(tvOff);
 
-        auto *cSleep = new tsl::elm::ListItem("Console Sleep");
+        auto *cSleep = new tsl::elm::ListItem(tr("Console Sleep", "Только консоль"));
         cSleep->setClickListener([this](u64 keys) {
             if (keys & HidNpadButton_A) {
                 return requestSleepCmd(nxcec::consoleSleep);
@@ -116,7 +141,7 @@ public:
         });
         list->addItem(cSleep);
 
-        auto *wake = new tsl::elm::ListItem("TV Wake");
+        auto *wake = new tsl::elm::ListItem(tr("TV Wake", "Включить телевизор"));
         wake->setClickListener([](u64 keys) {
             if (keys & HidNpadButton_A) {
                 return runCmd(nxcec::tvWake);
@@ -125,9 +150,22 @@ public:
         });
         list->addItem(wake);
 
-        list->addItem(new tsl::elm::CategoryHeader("Volume"));
+        list->addItem(new tsl::elm::CategoryHeader(tr("Volume", "Громкость")));
+        list->addItem(
+            new tsl::elm::CustomDrawer([](tsl::gfx::Renderer *renderer, s32 x, s32 y, s32 w, s32 h) {
+                renderer->drawString(
+                    tr("volume hint", "Также L/R, ←/→ и стик (удержание)"),
+                    false,
+                    x + 13,
+                    y + 18,
+                    15,
+                    a(tsl::style::color::ColorDescription)
+                );
+            }),
+            28
+        );
 
-        auto *volUp = new tsl::elm::ListItem("Vol +");
+        auto *volUp = new tsl::elm::ListItem(tr("Vol +", "Громче"));
         volUp->setClickListener([](u64 keys) {
             if (keys & HidNpadButton_A) {
                 return runVol(nxcec::volumeUp);
@@ -136,7 +174,7 @@ public:
         });
         list->addItem(volUp);
 
-        auto *volDown = new tsl::elm::ListItem("Vol -");
+        auto *volDown = new tsl::elm::ListItem(tr("Vol -", "Тише"));
         volDown->setClickListener([](u64 keys) {
             if (keys & HidNpadButton_A) {
                 return runVol(nxcec::volumeDown);
@@ -145,7 +183,7 @@ public:
         });
         list->addItem(volDown);
 
-        auto *mute = new tsl::elm::ListItem("Mute");
+        auto *mute = new tsl::elm::ListItem(tr("Mute", "Без звука"));
         mute->setClickListener([](u64 keys) {
             if (keys & HidNpadButton_A) {
                 return runVol(nxcec::mute);
@@ -153,8 +191,6 @@ public:
             return false;
         });
         list->addItem(mute);
-
-        list->addItem(new tsl::elm::ListItem("Also L/R, D-Pad and stick (hold)"));
 
         frame->setContent(list);
         return frame;
@@ -174,9 +210,6 @@ public:
     }
 
     void update() override {
-        if (m_statusItem) {
-            m_statusItem->setText(g_statusLine);
-        }
         if (m_hidePending) {
             m_hidePending = false;
             nxcec::hideOverlayLayer();
@@ -194,7 +227,6 @@ private:
         return true;
     }
 
-    tsl::elm::ListItem *m_statusItem = nullptr;
     bool m_hidePending = false;
 };
 
@@ -203,6 +235,7 @@ public:
     void initServices() override {
         fsdevMountSdmc();
         setInitialize();
+        nxcec::i18n::init();
         setExit();
     }
 
