@@ -24,7 +24,7 @@ Requires Atmosphere, a Tesla-compatible overlay loader ([Ultrahand](https://gith
 | **TV Off** | Standby the TV only |
 | **Console Sleep** | Sleep the console without sending CEC Standby (TV stays on) |
 | **TV Wake** | Wake the TV (`Image View On`) |
-| **Vol + / Vol − / Mute** | CEC user-control volume (also L/R, D-Pad, stick + hold) |
+| **Vol + / Vol − / Mute** | CEC user-control volume (also L/R hold) |
 
 ## Install
 

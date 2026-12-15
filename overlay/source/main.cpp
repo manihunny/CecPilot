@@ -54,23 +54,20 @@ bool runVol(Result (*fn)()) {
     return true;
 }
 
-/* L / Left / stick left = quieter; R / Right / stick right = louder. */
-bool handleVolumeKeys(u64 keysDown, u64 keysHeld, HidAnalogStickState left) {
-    constexpr s32 kDead = 16000;
+/* L = quieter; R = louder (hold to repeat). */
+bool handleVolumeKeys(u64 keysDown, u64 keysHeld) {
     constexpr u32 kHoldStart = 10;
     constexpr u32 kHoldEvery = 3;
     static u32 hold = 0;
 
-    const bool louder =
-        (keysHeld & (HidNpadButton_R | HidNpadButton_Right)) != 0 || left.x > kDead;
-    const bool quieter =
-        (keysHeld & (HidNpadButton_L | HidNpadButton_Left)) != 0 || left.x < -kDead;
+    const bool louder = (keysHeld & HidNpadButton_R) != 0;
+    const bool quieter = (keysHeld & HidNpadButton_L) != 0;
 
-    if (keysDown & (HidNpadButton_R | HidNpadButton_Right)) {
+    if (keysDown & HidNpadButton_R) {
         hold = 0;
         return runVol(nxcec::volumeUp);
     }
-    if (keysDown & (HidNpadButton_L | HidNpadButton_Left)) {
+    if (keysDown & HidNpadButton_L) {
         hold = 0;
         return runVol(nxcec::volumeDown);
     }
@@ -93,7 +90,7 @@ public:
     tsl::elm::Element *createUI() override {
         /* Subtitle = short description + version (not a list "button"). */
         const std::string subtitle =
-            std::string(tr("HDMI-CEC TV remote", "Пульт ТВ по HDMI-CEC")) + "  ·  v1.0";
+            std::string(tr("HDMI-CEC TV remote", "Пульт ТВ по HDMI-CEC")) + "  ·  v1.1";
         auto *frame = new tsl::elm::OverlayFrame("CecPilot", subtitle);
         auto *list = new tsl::elm::List();
 
@@ -154,7 +151,7 @@ public:
         list->addItem(
             new tsl::elm::CustomDrawer([](tsl::gfx::Renderer *renderer, s32 x, s32 y, s32 w, s32 h) {
                 renderer->drawString(
-                    tr("Also L/R, D-Pad and stick (hold)", "Также L/R, ←/→ и стик (удержание)"),
+                    tr("Also L/R (hold)", "Также L/R (удержание)"),
                     false,
                     x + 13,
                     y + 18,
@@ -203,7 +200,7 @@ public:
         HidAnalogStickState left,
         HidAnalogStickState right
     ) override {
-        if (handleVolumeKeys(keysDown, keysHeld, left)) {
+        if (handleVolumeKeys(keysDown, keysHeld)) {
             return true;
         }
         return tsl::Gui::handleInput(keysDown, keysHeld, touch, left, right);

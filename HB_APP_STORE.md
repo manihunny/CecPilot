@@ -11,11 +11,11 @@ Submit at: https://submit.fortheusers.org/
 | **Author** | manihunny |
 | **Category** | Misc |
 | **Contact** | GitHub @manihunny |
-| **Version** | 1.0 |
+| **Version** | 1.1 |
 | **Licence** | MIT |
 | **App URL** | https://github.com/manihunny/CecPilot |
 | **Short description** | HDMI-CEC TV remote overlay |
-| **Changelog** | Initial public release: TV power, console-only sleep, volume/mute. |
+| **Changelog** | Volume shortcuts: L/R only (D-Pad/stick removed). |
 
 ### Detailed description
 
@@ -27,7 +27,7 @@ Features:
 - TV Off only
 - Console sleep without turning the TV off
 - TV Wake
-- Volume up / down / mute (buttons, L/R, D-Pad, stick)
+- Volume up / down / mute (buttons, L/R)
 
 Requires Atmosphere, Ultrahand or Tesla Menu, and a CEC-capable TV. Includes a VI IPS patch so CEC frames are actually transmitted. Reboot after install. UI: English and Russian.
 ```
@@ -51,11 +51,9 @@ Extra screenshots: `screenshot-1.jpg`, `screenshot-2.jpg`.
 
 After listing, new GitHub Releases (`v1.0`, `v1.1`, …) are usually picked up for store updates.
 
-## Brewstore (Sphaira / Switch 2 catalog)
+## Brewstore
 
-PR to https://github.com/HerXayah/brewstore-repo with `packages/cecpilot/manifest.json` (see `docs/brewstore/manifest.json` in this repo).
-
-Release asset must be `CecPilot-sdout.zip` extracting to SD root (`target`: `sdmc:/`).
+Not applicable: CecPilot is Atmosphere / Ultrahand for Switch 1. Brewstore targets Switch 2.
 
 ## Other discovery channels (optional)
 
